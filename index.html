@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 첫 웹페이지</title>
+  <style>
+    :root {
+      --bg: #f5f7ff;
+      --card-bg: white;
+      --text: #333;
+      --text-sub: #444;
+      --dot: #667eea;
+      --divider: #f0f0f0;
+      --footer-bg: #f5f7ff;
+      --footer-text: #555;
+      --shadow: rgba(80, 100, 220, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1e2130;
+      --text: #e8eaf6;
+      --text-sub: #b0b8d8;
+      --dot: #a78bfa;
+      --divider: #2a2f45;
+      --footer-bg: #181c2a;
+      --footer-text: #8892b0;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* 다크모드 스위치 */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+    }
+
+    .theme-toggle span {
+      font-size: 1rem;
+    }
+
+    .switch {
+      position: relative;
+      width: 48px;
+      height: 26px;
+    }
+
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 34px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .switch input:checked + .slider { background: #667eea; }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    /* 카드 */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px var(--shadow);
+      max-width: 520px;
+      width: 100%;
+      overflow: hidden;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      padding: 48px 40px 36px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      margin: 0 auto 16px;
+    }
+
+    .card-header h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .card-header p  { font-size: 0.95rem; opacity: 0.85; }
+
+    .card-body { padding: 36px 40px; }
+
+    .section { margin-bottom: 28px; }
+
+    .section h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dot);
+      margin-bottom: 14px;
+      transition: color 0.3s;
+    }
+
+    .info-list, .hobby-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .info-list li, .hobby-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      color: var(--text-sub);
+      transition: color 0.3s;
+    }
+
+    .info-list li .dot {
+      width: 8px; height: 8px;
+      background: var(--dot);
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: background 0.3s;
+    }
+
+    .hobby-list li .num {
+      width: 24px; height: 24px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--divider);
+      margin: 0 0 28px;
+      transition: border-color 0.3s;
+    }
+
+    .footer-msg {
+      background: var(--footer-bg);
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--footer-text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .footer-msg strong { color: var(--dot); transition: color 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- 다크모드 스위치 -->
+  <div class="theme-toggle">
+    <span>☀️</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle">
+      <span class="slider"></span>
+    </label>
+    <span>🌙</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="avatar">👋</div>
+      <h1>안녕하세요!</h1>
+      <p>나의 첫 번째 웹페이지입니다.</p>
+    </div>
+
+    <div class="card-body">
+      <div class="section">
+        <h2>나에 대해</h2>
+        <ul class="info-list">
+          <li><span class="dot"></span>이름: 홍길동</li>
+          <li><span class="dot"></span>관심사: 웹 개발</li>
+          <li><span class="dot"></span>목표: 멋진 웹사이트 만들기</li>
+        </ul>
+      </div>
+
+      <hr class="divider">
+
+      <div class="section">
+        <h2>좋아하는 것들</h2>
+        <ul class="hobby-list">
+          <li><span class="num">1</span>코딩</li>
+          <li><span class="num">2</span>음악 듣기</li>
+          <li><span class="num">3</span>독서</li>
+        </ul>
+      </div>
+
+      <div class="footer-msg">
+        앞으로 더 많은 것을 배워나갈 예정입니다. <strong>화이팅!</strong>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    // 저장된 테마 불러오기
+    if (localStorage.getItem('theme') === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.checked = true;
+    }
+
+    toggle.addEventListener('change', () => {
+      const isDark = toggle.checked;
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

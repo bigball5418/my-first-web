@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공항 영어 단어장</title>
+  <style>
+    :root {
+      --bg: #f0f6ff;
+      --card-bg: white;
+      --text: #333;
+      --text-sub: #444;
+      --text-muted: #666;
+      --text-pron: #888;
+      --section-border: #d0e4ff;
+      --example-border: #e0e8ff;
+      --shadow: rgba(0,0,0,0.07);
+      --shadow-hover: rgba(26,115,232,0.15);
+      --situation-bg: #e8f0fe;
+      --situation-color: #1a73e8;
+      --footer-color: #999;
+      --accent1: #1a73e8;
+      --accent2: #e91e8c;
+      --accent3: #00897b;
+      --accent4: #f57c00;
+      --accent5: #7b1fa2;
+      --border2: #fce4f0;
+      --border3: #d0f0ec;
+      --border4: #fde8cc;
+      --border5: #ede0f5;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1e2130;
+      --text: #e8eaf6;
+      --text-sub: #b0b8d8;
+      --text-muted: #8892b0;
+      --text-pron: #6a7590;
+      --section-border: #2a3050;
+      --example-border: #2a3050;
+      --shadow: rgba(0,0,0,0.35);
+      --shadow-hover: rgba(26,115,232,0.25);
+      --situation-bg: #1a2540;
+      --situation-color: #7cb0f7;
+      --footer-color: #4a5568;
+      --accent1: #7cb0f7;
+      --accent2: #f06eb0;
+      --accent3: #4db8ad;
+      --accent4: #f9a34a;
+      --accent5: #c084e0;
+      --border2: #3a2030;
+      --border3: #1a3030;
+      --border4: #3a2810;
+      --border5: #2e1a3a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* 다크모드 스위치 */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      background: var(--card-bg);
+      padding: 6px 12px;
+      border-radius: 30px;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: background 0.3s;
+    }
+
+    .theme-toggle span { font-size: 1rem; }
+
+    .switch { position: relative; width: 48px; height: 26px; }
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 34px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      left: 3px; top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .switch input:checked + .slider { background: #1a73e8; }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    header {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: white;
+      padding: 56px 20px 40px;
+      text-align: center;
+    }
+
+    header .emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    header p  { font-size: 1rem; opacity: 0.85; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #1a73e8;
+      padding: 0 20px 20px;
+    }
+
+    nav a {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    nav a:hover { background: rgba(255,255,255,0.4); }
+
+    main { max-width: 860px; margin: 36px auto; padding: 0 20px; }
+
+    .section { margin-bottom: 36px; }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent1);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--section-border);
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .section-title .icon { font-size: 1.5rem; }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .word-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 3px 12px var(--shadow);
+      border-left: 4px solid var(--accent1);
+      transition: transform 0.15s, box-shadow 0.15s, background 0.3s;
+    }
+
+    .word-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px var(--shadow-hover);
+    }
+
+    .word-card .en { font-size: 1.1rem; font-weight: 700; color: var(--accent1); transition: color 0.3s; }
+    .word-card .pron { font-size: 0.82rem; color: var(--text-pron); margin: 2px 0 6px; font-style: italic; transition: color 0.3s; }
+    .word-card .ko { font-size: 0.95rem; color: var(--text-sub); transition: color 0.3s; }
+
+    .word-card .example {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--example-border);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .word-card .example span { display: block; color: var(--text-pron); margin-top: 2px; transition: color 0.3s; }
+
+    .phrase-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .phrase-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 18px 22px;
+      box-shadow: 0 3px 12px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.3s;
+    }
+
+    .phrase-card .situation {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--situation-color);
+      background: var(--situation-bg);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      width: fit-content;
+      transition: color 0.3s, background 0.3s;
+    }
+
+    .phrase-card .en-phrase { font-size: 1.05rem; font-weight: 600; color: var(--text); transition: color 0.3s; }
+    .phrase-card .ko-phrase { font-size: 0.9rem; color: var(--text-muted); transition: color 0.3s; }
+
+    /* 섹션별 색상 */
+    .section:nth-child(2) .word-card { border-left-color: var(--accent2); }
+    .section:nth-child(2) .word-card .en { color: var(--accent2); }
+    .section:nth-child(2) .section-title { color: var(--accent2); border-bottom-color: var(--border2); }
+
+    .section:nth-child(3) .word-card { border-left-color: var(--accent3); }
+    .section:nth-child(3) .word-card .en { color: var(--accent3); }
+    .section:nth-child(3) .section-title { color: var(--accent3); border-bottom-color: var(--border3); }
+
+    .section:nth-child(4) .word-card { border-left-color: var(--accent4); }
+    .section:nth-child(4) .word-card .en { color: var(--accent4); }
+    .section:nth-child(4) .section-title { color: var(--accent4); border-bottom-color: var(--border4); }
+
+    .section:nth-child(5) .word-card { border-left-color: var(--accent5); }
+    .section:nth-child(5) .word-card .en { color: var(--accent5); }
+    .section:nth-child(5) .section-title { color: var(--accent5); border-bottom-color: var(--border5); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--footer-color);
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 다크모드 스위치 -->
+  <div class="theme-toggle">
+    <span>☀️</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle">
+      <span class="slider"></span>
+    </label>
+    <span>🌙</span>
+  </div>
+
+<header>
+  <span class="emoji">✈️</span>
+  <h1>공항 영어 단어장</h1>
+  <p>공항에서 꼭 필요한 영어 단어와 표현을 모았어요!</p>
+</header>
+
+<nav>
+  <a href="#checkin">체크인</a>
+  <a href="#security">보안검색</a>
+  <a href="#boarding">탑승</a>
+  <a href="#baggage">수하물</a>
+  <a href="#immigration">입국심사</a>
+  <a href="#phrases">유용한 문장</a>
+</nav>
+
+<main>
+
+  <div class="section" id="checkin">
+    <div class="section-title"><span class="icon">🎫</span> 체크인 (Check-in)</div>
+    <div class="word-grid">
+      <div class="word-card"><div class="en">Check-in counter</div><div class="pron">[체크인 카운터]</div><div class="ko">탑승 수속 카운터</div></div>
+      <div class="word-card"><div class="en">Boarding pass</div><div class="pron">[보딩 패스]</div><div class="ko">탑승권</div></div>
+      <div class="word-card"><div class="en">Passport</div><div class="pron">[패스포트]</div><div class="ko">여권</div></div>
+      <div class="word-card"><div class="en">Flight number</div><div class="pron">[플라이트 넘버]</div><div class="ko">항공편 번호</div><div class="example">KE 123 → "Flight KE one twenty-three"<span>※ 숫자는 한 자리씩 읽어요</span></div></div>
+      <div class="word-card"><div class="en">Window seat</div><div class="pron">[윈도우 시트]</div><div class="ko">창가 좌석</div></div>
+      <div class="word-card"><div class="en">Aisle seat</div><div class="pron">[아일 시트]</div><div class="ko">복도 좌석</div></div>
+      <div class="word-card"><div class="en">Carry-on baggage</div><div class="pron">[캐리온 배기지]</div><div class="ko">기내 수하물</div></div>
+      <div class="word-card"><div class="en">Checked baggage</div><div class="pron">[체크드 배기지]</div><div class="ko">위탁 수하물 (맡기는 짐)</div></div>
+      <div class="word-card"><div class="en">Overweight</div><div class="pron">[오버웨이트]</div><div class="ko">무게 초과</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="security">
+    <div class="section-title"><span class="icon">🔍</span> 보안검색 (Security Check)</div>
+    <div class="word-grid">
+      <div class="word-card"><div class="en">Security checkpoint</div><div class="pron">[시큐리티 체크포인트]</div><div class="ko">보안 검색대</div></div>
+      <div class="word-card"><div class="en">Metal detector</div><div class="pron">[메탈 디텍터]</div><div class="ko">금속 탐지기</div></div>
+      <div class="word-card"><div class="en">X-ray machine</div><div class="pron">[엑스레이 머신]</div><div class="ko">X선 검색기</div></div>
+      <div class="word-card"><div class="en">Remove</div><div class="pron">[리무브]</div><div class="ko">제거하다, 빼다</div><div class="example">"Please remove your shoes."<span>신발을 벗어주세요.</span></div></div>
+      <div class="word-card"><div class="en">Liquid</div><div class="pron">[리퀴드]</div><div class="ko">액체류</div><div class="example">100ml 이하만 기내 반입 가능</div></div>
+      <div class="word-card"><div class="en">Prohibited items</div><div class="pron">[프로히비티드 아이템즈]</div><div class="ko">반입 금지 물품</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="boarding">
+    <div class="section-title"><span class="icon">🚪</span> 탑승 (Boarding)</div>
+    <div class="word-grid">
+      <div class="word-card"><div class="en">Gate</div><div class="pron">[게이트]</div><div class="ko">탑승구</div><div class="example">"Boarding gate B12"<span>B12 탑승구</span></div></div>
+      <div class="word-card"><div class="en">Departure</div><div class="pron">[디파처]</div><div class="ko">출발</div></div>
+      <div class="word-card"><div class="en">Arrival</div><div class="pron">[어라이벌]</div><div class="ko">도착</div></div>
+      <div class="word-card"><div class="en">Boarding time</div><div class="pron">[보딩 타임]</div><div class="ko">탑승 시간</div></div>
+      <div class="word-card"><div class="en">Delayed</div><div class="pron">[딜레이드]</div><div class="ko">지연된</div></div>
+      <div class="word-card"><div class="en">Cancelled</div><div class="pron">[캔슬드]</div><div class="ko">취소된</div></div>
+      <div class="word-card"><div class="en">Transit / Layover</div><div class="pron">[트랜짓 / 레이오버]</div><div class="ko">경유, 환승</div></div>
+      <div class="word-card"><div class="en">Terminal</div><div class="pron">[터미널]</div><div class="ko">터미널</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="baggage">
+    <div class="section-title"><span class="icon">🧳</span> 수하물 찾기 (Baggage Claim)</div>
+    <div class="word-grid">
+      <div class="word-card"><div class="en">Baggage claim</div><div class="pron">[배기지 클레임]</div><div class="ko">수하물 찾는 곳</div></div>
+      <div class="word-card"><div class="en">Carousel</div><div class="pron">[캐러셀]</div><div class="ko">수하물 컨베이어 벨트</div></div>
+      <div class="word-card"><div class="en">Lost baggage</div><div class="pron">[로스트 배기지]</div><div class="ko">분실 수하물</div></div>
+      <div class="word-card"><div class="en">Claim tag</div><div class="pron">[클레임 태그]</div><div class="ko">수하물 영수증 (스티커)</div></div>
+      <div class="word-card"><div class="en">Damaged</div><div class="pron">[데미지드]</div><div class="ko">파손된</div><div class="example">"My bag is damaged."<span>제 가방이 파손되었어요.</span></div></div>
+      <div class="word-card"><div class="en">Customs</div><div class="pron">[커스텀즈]</div><div class="ko">세관</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="immigration">
+    <div class="section-title"><span class="icon">🛂</span> 입국심사 (Immigration)</div>
+    <div class="word-grid">
+      <div class="word-card"><div class="en">Immigration</div><div class="pron">[이미그레이션]</div><div class="ko">입국 심사</div></div>
+      <div class="word-card"><div class="en">Visa</div><div class="pron">[비자]</div><div class="ko">비자 (입국 허가증)</div></div>
+      <div class="word-card"><div class="en">Purpose of visit</div><div class="pron">[퍼포스 오브 비짓]</div><div class="ko">방문 목적</div><div class="example">Tourism / Business / Study</div></div>
+      <div class="word-card"><div class="en">Length of stay</div><div class="pron">[렝스 오브 스테이]</div><div class="ko">체류 기간</div><div class="example">"7 days" / "Two weeks"</div></div>
+      <div class="word-card"><div class="en">Declaration form</div><div class="pron">[디클레레이션 폼]</div><div class="ko">세관 신고서</div></div>
+      <div class="word-card"><div class="en">Nothing to declare</div><div class="pron">[나씽 투 디클레어]</div><div class="ko">신고할 물품 없음</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="phrases">
+    <div class="section-title"><span class="icon">💬</span> 공항에서 쓰는 유용한 문장</div>
+    <div class="phrase-list">
+      <div class="phrase-card"><div class="situation">체크인</div><div class="en-phrase">I'd like a window seat, please.</div><div class="ko-phrase">창가 좌석으로 주세요.</div></div>
+      <div class="phrase-card"><div class="situation">체크인</div><div class="en-phrase">How many bags can I check in?</div><div class="ko-phrase">몇 개까지 맡길 수 있나요?</div></div>
+      <div class="phrase-card"><div class="situation">길 찾기</div><div class="en-phrase">Where is gate B12?</div><div class="ko-phrase">B12 게이트가 어디인가요?</div></div>
+      <div class="phrase-card"><div class="situation">길 찾기</div><div class="en-phrase">Where is the baggage claim area?</div><div class="ko-phrase">수하물 찾는 곳이 어디인가요?</div></div>
+      <div class="phrase-card"><div class="situation">입국심사</div><div class="en-phrase">I'm here for tourism. I'll stay for 7 days.</div><div class="ko-phrase">관광 목적으로 왔습니다. 7일 머물 예정입니다.</div></div>
+      <div class="phrase-card"><div class="situation">입국심사</div><div class="en-phrase">I'm staying at the Hilton Hotel.</div><div class="ko-phrase">힐튼 호텔에 묵을 예정입니다.</div></div>
+      <div class="phrase-card"><div class="situation">수하물 분실</div><div class="en-phrase">I can't find my baggage. Can you help me?</div><div class="ko-phrase">제 짐을 찾을 수 없어요. 도와주시겠어요?</div></div>
+      <div class="phrase-card"><div class="situation">도움 요청</div><div class="en-phrase">Could you speak more slowly, please?</div><div class="ko-phrase">좀 더 천천히 말씀해 주시겠어요?</div></div>
+      <div class="phrase-card"><div class="situation">도움 요청</div><div class="en-phrase">Is there anyone who speaks Korean?</div><div class="ko-phrase">한국어 할 수 있는 분 계신가요?</div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  ✈️ 공항 영어 단어장 | 즐거운 여행 되세요!
+</footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.checked = true;
+    }
+
+    toggle.addEventListener('change', () => {
+      const isDark = toggle.checked;
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>

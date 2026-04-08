@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML이 뭐야? - 초보자를 위한 설명</title>
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card-bg: white;
+      --text: #333;
+      --text-sub: #444;
+      --text-muted: #555;
+      --h3-color: #555;
+      --border: #e8efff;
+      --hr-color: #dce4ff;
+      --li-color: #444;
+      --code-bg: #eef2ff;
+      --code-color: #5a40d8;
+      --demo-bg: #f7f9ff;
+      --td-border: #e8efff;
+      --td-even: #f7f9ff;
+      --shadow: rgba(0,0,0,0.08);
+      --accent: #4f8ef7;
+      --img-border: #e0e7ff;
+      --link-color: #4f8ef7;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1117;
+      --card-bg: #1e2130;
+      --text: #e8eaf6;
+      --text-sub: #b0b8d8;
+      --text-muted: #8892b0;
+      --h3-color: #9aa5c4;
+      --border: #2a3050;
+      --hr-color: #2a3050;
+      --li-color: #b0b8d8;
+      --code-bg: #2a2f50;
+      --code-color: #a78bfa;
+      --demo-bg: #181c2e;
+      --td-border: #2a3050;
+      --td-even: #181d2e;
+      --shadow: rgba(0,0,0,0.4);
+      --accent: #7c9ef7;
+      --img-border: #2a3050;
+      --link-color: #7c9ef7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* 다크모드 스위치 */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      background: var(--card-bg);
+      padding: 6px 12px;
+      border-radius: 30px;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: background 0.3s;
+    }
+
+    .theme-toggle span { font-size: 1rem; }
+
+    .switch { position: relative; width: 48px; height: 26px; }
+    .switch input { display: none; }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 34px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      left: 3px; top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .switch input:checked + .slider { background: #4f8ef7; }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    header {
+      background: linear-gradient(135deg, #4f8ef7, #7c5cfc);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 { font-size: 2.8rem; margin-bottom: 12px; }
+    header p  { font-size: 1.1rem; opacity: 0.9; }
+
+    main { max-width: 820px; margin: 40px auto; padding: 0 20px; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 16px var(--shadow);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      color: var(--h3-color);
+      margin: 20px 0 8px;
+      transition: color 0.3s;
+    }
+
+    .card p { margin-bottom: 10px; color: var(--text-sub); transition: color 0.3s; }
+
+    code {
+      background: var(--code-bg);
+      color: var(--code-color);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: 'Consolas', 'D2Coding', monospace;
+      font-size: 0.9em;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    pre {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 24px;
+      border-radius: 10px;
+      font-family: 'Consolas', 'D2Coding', monospace;
+      font-size: 0.9rem;
+      line-height: 1.9;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    hr {
+      border: none;
+      border-top: 2px dashed var(--hr-color);
+      margin: 20px 0;
+      transition: border-color 0.3s;
+    }
+
+    ul, ol { padding-left: 24px; margin: 8px 0 12px; }
+    li { margin-bottom: 6px; color: var(--li-color); transition: color 0.3s; }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    a:hover { text-decoration: underline; }
+
+    img {
+      display: block;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 2px solid var(--img-border);
+      transition: border-color 0.3s;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+
+    th { background: var(--accent); color: white; padding: 12px 16px; text-align: left; transition: background 0.3s; }
+
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--td-border);
+      color: var(--text-sub);
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--td-even); }
+
+    .finish-box {
+      background: linear-gradient(135deg, #4f8ef7, #7c5cfc);
+      color: white;
+      border-radius: 12px;
+      padding: 30px 36px;
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .demo-box {
+      background: var(--demo-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 12px 0;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .demo-box h1, .demo-box h2, .demo-box h3, .demo-box h4 {
+      color: var(--text);
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 다크모드 스위치 -->
+  <div class="theme-toggle">
+    <span>☀️</span>
+    <label class="switch">
+      <input type="checkbox" id="themeToggle">
+      <span class="slider"></span>
+    </label>
+    <span>🌙</span>
+  </div>
+
+  <header>
+    <h1>HTML이 뭐야?</h1>
+    <p>웹페이지를 만드는 언어, HTML을 처음 배우는 분들을 위한 안내서입니다.</p>
+  </header>
+
+  <main>
+
+    <div class="card">
+      <h2>1. HTML은 "태그"로 이루어져 있어요</h2>
+      <p>태그란 꺾쇠 괄호 <code>&lt; &gt;</code>로 감싼 명령어입니다.</p>
+      <p>태그는 보통 <strong>여는 태그</strong>와 <strong>닫는 태그</strong> 한 쌍으로 씁니다.</p>
+      <p>예시: <code>&lt;p&gt;</code> 여는 태그, <code>&lt;/p&gt;</code> 닫는 태그 (슬래시 <code>/</code> 가 붙어요)</p>
+      <p>그 사이에 내용을 넣으면 → 화면에 나타납니다!</p>
+    </div>
+
+    <div class="card">
+      <h2>2. 자주 쓰는 태그들</h2>
+
+      <h3>제목 태그: h1 ~ h6</h3>
+      <p>숫자가 작을수록 글씨가 크고 중요한 제목입니다.</p>
+      <div class="demo-box">
+        <h1>h1 - 가장 큰 제목</h1>
+        <h2>h2 - 두 번째 제목</h2>
+        <h3>h3 - 세 번째 제목</h3>
+        <h4>h4 - 네 번째 제목</h4>
+      </div>
+
+      <h3>단락 태그: p</h3>
+      <p><code>&lt;p&gt;</code> 태그는 문단(Paragraph)을 만들 때 씁니다. 지금 이 글도 p 태그 안에 있어요!</p>
+
+      <h3>줄바꿈 태그: br</h3>
+      <p>br 태그는 줄을 바꿉니다. 닫는 태그가 없어요.<br>이렇게 줄이 바뀌었죠?<br>한 번 더 바꿔봤어요!</p>
+
+      <h3>구분선 태그: hr</h3>
+      <p>hr 태그는 아래처럼 가로 줄을 그어줍니다.</p>
+      <hr>
+
+      <h3>굵게 / 기울임 태그: strong, em</h3>
+      <p>이 단어는 <strong>굵게(strong)</strong> 표시됩니다.</p>
+      <p>이 단어는 <em>기울임(em)</em> 표시됩니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. 목록 태그</h2>
+
+      <h3>순서 없는 목록: ul + li</h3>
+      <p>점(●)으로 표시되는 목록입니다.</p>
+      <ul>
+        <li>사과</li>
+        <li>바나나</li>
+        <li>오렌지</li>
+      </ul>
+
+      <h3>순서 있는 목록: ol + li</h3>
+      <p>번호(1, 2, 3...)로 표시되는 목록입니다.</p>
+      <ol>
+        <li>첫 번째</li>
+        <li>두 번째</li>
+        <li>세 번째</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>4. 링크 태그: a</h2>
+      <p><code>&lt;a&gt;</code> 태그는 다른 페이지로 이동하는 링크를 만듭니다.</p>
+      <p><code>href</code> 라는 속성에 주소를 넣으면 됩니다.</p>
+      <p>예시: <a href="https://www.google.com" target="_blank">구글로 이동하기</a></p>
+    </div>
+
+    <div class="card">
+      <h2>5. 이미지 태그: img</h2>
+      <p><code>&lt;img&gt;</code> 태그는 이미지를 보여줍니다. 닫는 태그가 없어요.</p>
+      <p><code>src</code> 에 이미지 주소, <code>alt</code> 에 이미지 설명을 씁니다.</p>
+      <img src="https://via.placeholder.com/400x180/4f8ef7/ffffff?text=img+태그+예시" alt="예시 이미지">
+    </div>
+
+    <div class="card">
+      <h2>6. HTML 파일의 기본 구조</h2>
+      <p>모든 HTML 파일은 아래 구조로 시작합니다:</p>
+      <pre>
+&lt;!DOCTYPE html&gt;          ← "이건 HTML 파일이에요" 선언
+&lt;html&gt;                   ← 페이지 전체를 감싸는 태그
+  &lt;head&gt;                 ← 페이지 정보 (제목, 설정 등, 화면에 안 보임)
+    &lt;title&gt;페이지 제목&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;                 ← 화면에 실제로 보이는 내용
+    &lt;h1&gt;안녕하세요!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+
+    <div class="card">
+      <h2>태그 정리표</h2>
+      <table>
+        <tr><th>태그</th><th>역할</th></tr>
+        <tr><td><code>&lt;h1&gt; ~ &lt;h6&gt;</code></td><td>제목</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>단락(문단)</td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>줄바꿈</td></tr>
+        <tr><td><code>&lt;hr&gt;</code></td><td>가로 구분선</td></tr>
+        <tr><td><code>&lt;strong&gt;</code></td><td>굵게</td></tr>
+        <tr><td><code>&lt;em&gt;</code></td><td>기울임</td></tr>
+        <tr><td><code>&lt;ul&gt; + &lt;li&gt;</code></td><td>순서 없는 목록</td></tr>
+        <tr><td><code>&lt;ol&gt; + &lt;li&gt;</code></td><td>순서 있는 목록</td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>링크</td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>이미지</td></tr>
+      </table>
+    </div>
+
+    <div class="finish-box">
+      이제 HTML의 기초를 알았어요! 직접 태그를 바꿔보며 실습해 보세요.
+    </div>
+
+  </main>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark') {
+      html.setAttribute('data-theme', 'dark');
+      toggle.checked = true;
+    }
+
+    toggle.addEventListener('change', () => {
+      const isDark = toggle.checked;
+      html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
